@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看录像_录像回看平台_赛事录像与监控录像</title>
+<meta name="description" content="看录像平台提供赛事录像、监控录像回看、课堂录像复盘与直播回放，支持多端流畅播放与关键词检索，帮助用户高效看录像。">
+<meta name="keywords" content="看录像,录像回看,赛事录像,监控录像,直播回放,录像检索">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="看录像_录像回看平台_赛事录像与监控录像">
+<meta property="og:description" content="一站式看录像入口：赛事录像、监控录像回看、课堂录像复盘与直播回放，支持检索与多端播放。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-dark:#14405e;
+  --brand-soft:#e6f0f7;
+  --accent:#e0863b;
+  --ink:#16222c;
+  --ink-2:#4a5b68;
+  --line:#d8e1e8;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --ok:#2f8f5b;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(22,34,44,.08);
+  --shadow-hi:0 14px 34px rgba(22,34,44,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.container{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.35rem;font-weight:800;letter-spacing:.06em;color:var(--brand-dark)}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(224,134,59,.2)}
+.logo small{font-weight:500;font-size:.72rem;color:var(--ink-2);letter-spacing:.1em}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand-soft);border:1px solid var(--line);color:var(--brand-dark);
+  padding:.45rem .8rem;border-radius:10px;font-size:.95rem;cursor:pointer;
+}
+.main-nav{margin-left:auto}
+.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;font-size:.95rem;color:var(--ink-2);font-weight:500;
+  transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.main-nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#14405e 0%,#1f5f8b 48%,#2f7fae 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 22%,rgba(224,134,59,.38),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:center;padding:3.6rem 0 3.2rem}
+.hero h1{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.3;margin:.3rem 0 .9rem;letter-spacing:.02em}
+.hero p{font-size:1.02rem;color:#dceaf5;margin:0 0 1.4rem;max-width:44ch}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);padding:.28rem .8rem;border-radius:99px}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.35rem;border-radius:99px;
+  font-weight:700;font-size:.96rem;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#2b1602}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(224,134,59,.4);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-figure{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.2)}
+.hero-figure img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(12,28,40,.78);backdrop-filter:blur(6px);
+  padding:.5rem .9rem;border-radius:10px;font-size:.82rem;color:#fff;display:flex;align-items:center;gap:.5rem;
+}
+.hero-badge .pulse{width:9px;height:9px;border-radius:50%;background:#ff5d5d;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,93,93,.6)}50%{opacity:.65;box-shadow:0 0 0 8px rgba(255,93,93,0)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:2.2rem 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.55rem;color:var(--brand-dark);letter-spacing:.02em}
+.stat span{font-size:.85rem;color:var(--ink-2)}
+
+/* sections */
+section{padding:3rem 0}
+.section-head{margin-bottom:1.6rem;max-width:66ch}
+.section-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0 0 .5rem;color:var(--brand-dark);letter-spacing:.02em}
+.section-head p{margin:0;color:var(--ink-2);font-size:.98rem}
+.kicker{font-size:.8rem;letter-spacing:.18em;color:var(--accent);font-weight:700;text-transform:uppercase}
+
+/* filter */
+.filter-bar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.search-wrap{position:relative;flex:1 1 260px;min-width:200px}
+.search-wrap input{
+  width:100%;padding:.7rem .9rem .7rem 2.4rem;border-radius:99px;border:1px solid var(--line);
+  background:#fff;font-size:.95rem;color:var(--ink);
+}
+.search-wrap input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,95,139,.15);outline:none}
+.search-wrap::before{content:"🔍";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.65}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:.42rem .95rem;border-radius:99px;
+  font-size:.86rem;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.filter-hint{font-size:.85rem;color:var(--ink-2);margin:0 0 1rem}
+
+/* cards */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hi);border-color:#bcd3e2}
+.card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0f2431}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(12,28,40,.78);color:#fff;font-size:.74rem;
+  padding:.2rem .6rem;border-radius:99px;letter-spacing:.04em;
+}
+.card-time{position:absolute;right:.7rem;bottom:.7rem;background:rgba(12,28,40,.8);color:#fff;font-size:.74rem;padding:.15rem .55rem;border-radius:6px}
+.card-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-body h3{font-size:1.05rem;margin:0;color:var(--brand-dark);line-height:1.45}
+.card-body p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.card-meta{font-size:.8rem;color:#6d7f8c;display:flex;gap:.7rem;flex-wrap:wrap}
+.card-actions{margin-top:auto;display:flex;gap:.5rem;padding-top:.4rem}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;padding:.35rem .7rem;
+  font-size:.82rem;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.mini-btn.liked{background:#fdeee2;border-color:var(--accent);color:#a9541a;font-weight:700}
+.mini-btn.saved{background:#e8f4ec;border-color:var(--ok);color:#1f6b42;font-weight:700}
+.empty-note{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2.2rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* feature split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.split figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.split h2{font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--brand-dark);margin:.2rem 0 .8rem}
+.split p{color:var(--ink-2);font-size:.97rem}
+.tick-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.tick-list li{display:flex;gap:.6rem;font-size:.94rem;color:var(--ink-2)}
+.tick-list li::before{content:"✔";color:var(--ok);font-weight:700;flex:0 0 auto}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;counter-reset:step}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow);position:relative;transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow-hi)}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;right:1rem;top:.7rem;font-size:2.2rem;font-weight:800;color:var(--brand-soft);
+}
+.step h3{margin:.1rem 0 .5rem;font-size:1.05rem;color:var(--brand-dark)}
+.step p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem;max-width:900px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:.95rem 1.1rem;font-size:.98rem;font-weight:600;
+  color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q .sign{color:var(--accent);font-size:1.2rem;transition:transform .25s;flex:0 0 auto}
+.faq-item[open] .faq-q .sign{transform:rotate(45deg)}
+.faq-a{padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.93rem}
+
+/* about / note */
+.note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:1.15rem}
+.note h3{margin:0 0 .45rem;font-size:1rem;color:var(--brand-dark)}
+.note p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* cta */
+.cta{
+  background:linear-gradient(120deg,#14405e,#2f7fae);color:#fff;border-radius:20px;padding:2.4rem;
+  display:flex;gap:1.5rem;justify-content:space-between;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow-hi);
+}
+.cta h2{margin:0 0 .5rem;font-size:clamp(1.25rem,2.4vw,1.7rem)}
+.cta p{margin:0;color:#dceaf5;font-size:.95rem;max-width:52ch}
+
+/* footer */
+.site-footer{background:#102c3e;color:#c9dbe7;padding:2.6rem 0 1.4rem;margin-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{font-size:.95rem;color:#fff;margin:0 0 .7rem;letter-spacing:.06em}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.site-footer a{color:#c9dbe7;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.site-footer p{font-size:.9rem;color:#9fb8c8;margin:.6rem 0 0}
+.copyright{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#8ea7b8;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* floating */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-hi);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,transform .2s;z-index:60;
+}
+.to-top.show{opacity:1;visibility:visible}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark)}
+.toast-wrap{position:fixed;left:50%;bottom:2rem;transform:translateX(-50%);z-index:80;display:grid;gap:.5rem;pointer-events:none}
+.toast{
+  background:rgba(16,44,62,.95);color:#fff;padding:.6rem 1.1rem;border-radius:99px;font-size:.88rem;
+  box-shadow:var(--shadow-hi);animation:toastIn .28s ease-out;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* modal */
+.modal-mask{position:fixed;inset:0;background:rgba(12,28,40,.55);display:none;align-items:center;justify-content:center;padding:1.2rem;z-index:90}
+.modal-mask.open{display:flex}
+.modal{background:#fff;border-radius:16px;width:min(520px,100%);padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:86vh;overflow:auto}
+.modal h3{margin:0 0 .6rem;color:var(--brand-dark)}
+.modal p{font-size:.92rem;color:var(--ink-2);margin:0 0 1rem}
+.modal-close{margin-top:.8rem;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:.55rem 1.1rem;cursor:pointer;font-size:.92rem}
+.modal-close:hover{background:var(--brand-dark)}
+.form-field{display:grid;gap:.35rem;margin-bottom:.75rem}
+.form-field label{font-size:.86rem;color:var(--ink-2);font-weight:600}
+.form-field input,.form-field textarea{border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;font-size:.92rem;font-family:inherit;width:100%}
+.form-field textarea{min-height:90px;resize:vertical}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;padding:2.6rem 0}
+  .hero-figure{order:-1}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4rem}
+  .main-nav{flex:1 1 100%;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .main-nav.open{max-height:420px}
+  .main-nav ul{flex-direction:column;gap:.15rem;padding:.5rem 0 .8rem;border-top:1px solid var(--line)}
+  .main-nav a{padding:.65rem .8rem}
+  .split{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .cta{padding:1.6rem}
+  section{padding:2.2rem 0}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .stats{grid-template-columns:1fr}
+  .grid-cards{grid-template-columns:1fr}
+  .hero h1{font-size:1.5rem}
+  .btn{width:100%;justify-content:center}
+  .hero-actions{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo" aria-label="看录像 站点标识"><span class="dot" aria-hidden="true"></span>看录像<small>REPLAY&nbsp;HUB</small></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#library" class="active">录像库</a></li>
+        <li><a href="#scenarios">回看场景</a></li>
+        <li><a href="#process">观看流程</a></li>
+        <li><a href="#tips">回看技巧</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系与投稿</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">录像回看 · 一搜即达</span>
+        <h1 id="heroTitle">看录像，把错过的那一刻重新调出来</h1>
+        <p>无论是赛事录像、门店监控录像，还是课堂与访谈的直播回放，这里把分散的片段整理成可检索、可收藏、可反复观看的完整影像。想看录像，不必再翻聊天记录。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">进入录像库</a>
+          <a class="btn btn-ghost" href="#process">了解观看流程</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?auto=format&fit=crop&w=1200&q=70" alt="在显示器前进行录像回看与画面复盘的场景" loading="eager" width="1200" height="750">
+        <figcaption class="hero-badge"><span class="pulse" aria-hidden="true"></span>正在回看 · 4K 源文件流畅起播</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats" role="list" aria-label="平台数据概览">
+      <div class="stat" role="listitem"><b>18.6 万</b><span>可回看录像片段</span></div>
+      <div class="stat" role="listitem"><b>3200+</b><span>合作场馆与机构</span></div>
+      <div class="stat" role="listitem"><b>99.2%</b><span>录像起播成功率</span></div>
+      <div class="stat" role="listitem"><b>7×24</b><span>录像索引更新</span></div>
+    </div>
+  </div>
+
+  <section id="library" aria-labelledby="libraryTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Library</span>
+        <h2 id="libraryTitle">录像库：按关键词快速找出想看的录像</h2>
+        <p>输入关键词即可实时筛选录像条目，或使用标签查看赛事录像、监控录像、课堂录像与直播回放四大类内容。每条录像都标注时长、清晰度与入库时间，方便决定从哪一段开始看录像。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索录像</label>
+          <input id="searchInput" type="search" placeholder="搜索录像标题或关键词，如：半决赛、门店、课堂" autocomplete="off">
+        </div>
+        <div class="chips" id="tagChips" role="group" aria-label="录像类型筛选">
+          <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+          <button class="chip" data-tag="赛事" aria-pressed="false">赛事录像</button>
+          <button class="chip" data-tag="监控" aria-pressed="false">监控录像</button>
+          <button class="chip" data-tag="课堂" aria-pressed="false">课堂录像</button>
+          <button class="chip" data-tag="直播" aria-pressed="false">直播回放</button>
+        </div>
+      </div>
+
+      <p class="filter-hint" id="filterHint" role="status" aria-live="polite">当前显示 6 条录像，覆盖全部类型。</p>
+
+      <div class="grid-cards" id="cardGrid">
+
+        <article class="card" data-tag="赛事" data-key="城市篮球联赛半决赛录像 加时 关键球">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=70" alt="城市篮球联赛半决赛录像中球员起跳投篮的瞬间" loading="lazy" width="800" height="450">
+            <span class="card-tag">赛事录像</span>
+            <span class="card-time">01:42:30</span>
+          </div>
+          <div class="card-body">
+            <h3>城市篮球联赛半决赛全场录像</h3>
+            <p>完整保留加时赛最后两分钟，含关键球慢动作回看与替补席视角，适合赛后复盘战术走位。</p>
+            <div class="card-meta"><span>入库 2026-11-28</span><span>1080P</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="128" aria-pressed="false">👍 赞 <span>128</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" data-url="#library">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="监控" data-key="连锁门店入口监控录像 夜间 盘点">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=70" alt="连锁门店入口处的监控录像画面截图" loading="lazy" width="800" height="450">
+            <span class="card-tag">监控录像</span>
+            <span class="card-time">03:15:04</span>
+          </div>
+          <div class="card-body">
+            <h3>门店入口夜间监控录像回看</h3>
+            <p>按小时分段索引，支持倍速播放与时间轴跳转，盘点与交接班时看录像即可核对进出记录。</p>
+            <div class="card-meta"><span>入库 2026-12-01</span><span>720P</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="76" aria-pressed="false">👍 赞 <span>76</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" data-url="#library">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="课堂" data-key="高三物理课堂录像 复盘 讲评">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=70" alt="教室中教师讲评课程的课堂录像画面" loading="lazy" width="800" height="450">
+            <span class="card-tag">课堂录像</span>
+            <span class="card-time">00:46:12</span>
+          </div>
+          <div class="card-body">
+            <h3>物理讲评课课堂录像与板书同步</h3>
+            <p>画面与讲义同步滚动，看录像时可暂停抄写推导过程，教师讲解节点已自动打上章节标记。</p>
+            <div class="card-meta"><span>入库 2026-11-19</span><span>1080P</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="212" aria-pressed="false">👍 赞 <span>212</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" data-url="#library">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="直播" data-key="新品发布会直播回放 录像 字幕">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=70" alt="新品发布会直播回放的舞台全景画面" loading="lazy" width="800" height="450">
+            <span class="card-tag">直播回放</span>
+            <span class="card-time">02:08:55</span>
+          </div>
+          <div class="card-body">
+            <h3>新品发布会直播回放录像</h3>
+            <p>直播结束后十分钟内自动生成回放，保留完整演讲字幕，可只看录像中的产品演示段落。</p>
+            <div class="card-meta"><span>入库 2026-11-25</span><span>2K</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="341" aria-pressed="false">👍 赞 <span>341</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" data-url="#library">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="赛事" data-key="青少年足球联赛 巡礼录像 剪辑">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=70" alt="青少年足球联赛比赛录像中球员带球推进" loading="lazy" width="800" height="450">
+            <span class="card-tag">赛事录像</span>
+            <span class="card-time">00:58:40</span>
+          </div>
+          <div class="card-body">
+            <h3>青少年足球联赛集锦录像</h3>
+            <p>把整场录像切分为进攻、防守、定位球三类片段，家长与教练看录像回看表现更省时间。</p>
+            <div class="card-meta"><span>入库 2026-11-15</span><span>1080P</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="94" aria-pressed="false">👍 赞 <span>94</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" data-url="#library">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="监控" data-key="仓库通道监控录像 回看 夜间巡检">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=70" alt="仓库通道区域监控录像回看的视角画面" loading="lazy" width="800" height="450">
+            <span class="card-tag">监控录像</span>
+            <span class="card-time">05:00:20</span>
+          </div>
+          <div class="card-body">
+            <h3>仓库通道全天监控录像回看</h3>
+            <p>支持多路画面拼屏回看录像，巡检时按异常时间点直接定位，避免整段拖拽查找。</p>
+            <div class="card-meta"><span>入库 2026-12-02</span><span>720P</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" data-count="58" aria-pressed="false">👍 赞 <span>58</span></button>
+              <button class="mini-btn save-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="mini-btn copy-btn" data-url="#library">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="scenarios" aria-labelledby="scenariosTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Scenarios</span>
+        <h2 id="scenariosTitle">四类常见的看录像需求与回看方式</h2>
+        <p>不同场景对录像的要求差别很大：有的看重清晰度，有的看重时间轴精度，有的希望带有字幕与章节。下面按实际使用方式来说明，帮助你更快找到合适的录像入口。</p>
+      </div>
+
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=70" alt="体育赛事录像回看时在大屏上逐帧分析动作" loading="lazy" width="1000" height="750">
+        </figure>
+        <div>
+          <h2>赛事录像：按回合与关键时刻回看</h2>
+          <p>赛后看录像的价值在于节奏可控。整场录像被拆成回合级别的索引，你可以只看录像里的最后五分钟，也可以逐回合对照战术板复盘。对于教练与运动员来说，看录像不是简单重播，而是把动作拆开、找到失误点、再回到训练中验证。</p>
+          <p>回放画面保留原始帧率，慢放时不出现跳帧；比分条与计时器叠加在画面上，看录像时不会丢掉比赛语境。若需要提交给裁判组或媒体，可直接复制带时间点的链接，对方打开即跳转到对应片段。</p>
+          <ul class="tick-list">
+            <li>回合级索引，点击即跳转到对应时刻</li>
+            <li>支持逐帧前进后退，便于细节判断</li>
+            <li>录像与统计表联动，数据与画面相互印证</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:2.6rem">
+        <div>
+          <h2>监控录像：时间轴定位与多路同屏回看</h2>
+          <p>门店、仓库、社区出入口的录像，最常被问到的是“某个时间点发生了什么”。因此监控录像的回看重点是时间轴的精确性和检索效率：按日期、小时、通道三个维度定位，配合移动侦测标记，可以直接跳到有变化的片段，而不必从整段录像的开头慢慢看。</p>
+          <p>多路画面同屏回看录像时，各通道时间严格对齐，便于比对同一时刻不同机位的画面。导出片段时保留原始时间戳，便于后续记录与归档。夜间画面做了降噪处理，看录像时人物轮廓与通道走向依然清晰可辨。</p>
+          <ul class="tick-list">
+            <li>按通道与时间段精确定位录像</li>
+            <li>移动侦测事件自动打点，跳转更直接</li>
+            <li>保留时间戳与通道标识，便于核对归档</li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=70" alt="监控录像回看界面中的时间轴与多路画面布局" loading="lazy" width="1000" height="750">
+        </figure>
+      </div>
+
+      <div class="note-grid" style="margin-top:2.2rem">
+        <article class="note">
+          <h3>课堂录像：章节标记与板书同步</h3>
+          <p>看录像复习时最怕找不到老师讲到哪一步。课堂录像按讲解节点自动生成章节，配合板书画面与讲义对照，暂停、回退、再播放都只作用于当前章节，复习节奏由自己掌握。</p>
+        </article>
+        <article class="note">
+          <h3>直播回放：结束后自动生成的录像</h3>
+          <p>直播进行中错过内容，结束后十分钟即可看录像。回放保留完整字幕与评论区，可按演讲段落跳转，适合会议、发布会与公开课这类需要反复引用的场合。</p>
+        </article>
+        <article class="note">
+          <h3>举证与存档：带时间码的录像片段</h3>
+          <p>需要提交录像时，导出片段自带时间码与校验信息，说明录像来源与片段区间，减少反复解释。原始录像同时保留在归档目录，便于事后调取核对。</p>
+        </article>
+        <article class="note">
+          <h3>家庭与个人：留住重要时刻</h3>
+          <p>生日会、比赛、演出这类一次性场景，录像保存下来才有意义。看录像时可以按人物或环节标记，多年之后再翻出来，依然能对上当时的场景与笑声。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="processTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">How it works</span>
+        <h2 id="processTitle">从上传到看录像：三步完成一次完整回看</h2>
+        <p>整个流程围绕“找得到、放得稳、看得清”三点展开。上传后的录像会自动完成转码、分段与索引，通常十几分钟内即可开始看录像；超长录像按时间段切分，起播速度不受总时长影响。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>上传或接入录像源</h3>
+          <p>支持直接上传本地录像文件，也可通过设备编号接入监控录像流。系统自动识别分辨率、帧率与编码格式，并生成缩略图与时长信息。</p>
+        </div>
+        <div class="step">
+          <h3>自动转码与建立索引</h3>
+          <p>转码过程中同步生成多码率版本，弱网环境自动降码率保证连贯。字幕、章节与关键词索引一并写入，后续看录像可直接按词定位到片段。</p>
+        </div>
+        <div class="step">
+          <h3>检索、收藏与回看</h3>
+          <p>在录像库中按关键词或类型筛选，进入播放页后支持倍速、逐帧、片段循环与时间轴跳转。常用录像可收藏到个人清单，下次直接接着看。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tips" aria-labelledby="tipsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Tips</span>
+        <h2 id="tipsTitle">让看录像更高效的几个习惯</h2>
+        <p>录像本身只是素材，看得进去、看得明白才有价值。以下是长期回看实践中被反复验证的做法，覆盖检索、观看与记录三个环节。</p>
+      </div>
+      <div class="note-grid">
+        <article class="note">
+          <h3>先定问题，再看录像</h3>
+          <p>带着“这次进攻为什么失败”这样的具体问题去看录像，注意力会自动落到关键动作上。漫无目的地从头播放，往往看完一遍仍说不清重点。</p>
+        </article>
+        <article class="note">
+          <h3>用倍速建立整体，再用原速看细节</h3>
+          <p>第一遍用 1.5 倍速过完整段录像，标出存疑位置；第二遍回到原速甚至 0.5 倍速，只盯那几个时刻，效率远高于全程慢放。</p>
+        </article>
+        <article class="note">
+          <h3>切片与标签比“记住时间”可靠</h3>
+          <p>把关键片段剪出来并打上标签，日后看录像时按标签就能调出所有相关段落。依靠记忆中的时间点去找，通常几天之后就会失效。</p>
+        </article>
+        <article class="note">
+          <h3>写一句话结论，而不是长段落</h3>
+          <p>每次看完录像，留下一条不超过二十字的结论，例如“退防慢导致二次进攻失分”。短结论便于回顾时快速比对，也便于汇总成阶段报告。</p>
+        </article>
+        <article class="note">
+          <h3>录像与文字、数据一起看</h3>
+          <p>把录像画面与统计表、场记记录放在一起对照，能避免只看画面带来的误判。数据指出异常，录像解释异常，两者互相校准。</p>
+        </article>
+        <article class="note">
+          <h3>注意隐私与授权边界</h3>
+          <p>涉及他人的录像，回看范围应限于工作与教学需要；对外分享前先确认授权与脱敏要求，尤其是监控录像与课堂录像中的个人信息。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于看录像的常见问题</h2>
+        <p>点击问题即可展开回答。如果还有未覆盖的情况，可通过页面底部的联系入口提交，我们会在两个工作日内回复。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary class="faq-q">录像一般保留多长时间？<span class="sign" aria-hidden="true">+</span></summary>
+          <div class="faq-a">赛事录像与课堂录像默认保留 180 天，监控录像保留期限按设备配置执行，通常为 30 天至 90 天。需要长期存档的片段，建议在看录像时直接标记并导出，避免到期后无法调取。</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">为什么有时看录像缓冲较慢？<span class="sign" aria-hidden="true">+</span></summary>
+          <div class="faq-a">多与网络码率波动有关。系统会先按当前带宽选择合适码率，若持续卡顿可手动切换到 720P 版本；同时长录像按时间段切分，跳转到任意位置时的起播时间基本一致。</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">能不能只导出录像里的某一段？<span class="sign" aria-hidden="true">+</span></summary>
+          <div class="faq-a">可以。在播放页时间轴上设定起点与终点，生成片段后导出，导出文件保留原始时间戳和清晰度。若片段用于提交或留档，建议同时记录来源录像编号，便于日后核对。</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">收藏的录像会占用本地空间吗？<span class="sign" aria-hidden="true">+</span></summary>
+          <div class="faq-a">不会。收藏只记录录像编号与观看进度，画面仍从云端加载，换设备登录后收藏清单与进度同步，可以接着上次的位置继续看录像。</div>
+        </details>
+        <details class="faq-item">
+          <summary class="faq-q">移动端看录像的操作和电脑端一致吗？<span class="sign" aria-hidden="true">+</span></summary>
+          <div class="faq-a">核心功能一致，倍速、逐帧、章节跳转与收藏都可用。移动端的画面区域会按屏幕比例自适应，横屏时展示完整时间轴，竖屏时突出播放区域与章节列表。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2 id="contactTitle">有录像需要整理，或想提交一段值得回看的内容？</h2>
+          <p>填写投稿入口，说明录像来源、时长与希望突出的片段；我们会在核验后安排转码与索引，让这段录像更容易被找到。</p>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn btn-primary" id="openModal">投稿入口</button>
+          <a class="btn btn-ghost" href="#library">返回录像库</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>看录像</h3>
+        <p>专注录像回看与影像整理的平台，覆盖赛事录像、监控录像、课堂录像与直播回放，让每一次看录像都有清晰的入口。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <ul>
+          <li><a href="#library">录像库检索</a></li>
+          <li><a href="#scenarios">回看场景</a></li>
+          <li><a href="#process">观看流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>录像类型</h3>
+        <ul>
+          <li><a href="#library">赛事录像回看</a></li>
+          <li><a href="#library">监控录像调取</a></li>
+          <li><a href="#library">课堂录像复盘</a></li>
+          <li><a href="#library">直播回放录像</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务与支持</h3>
+        <ul>
+          <li><a href="#contact">投稿入口</a></li>
+          <li><a href="#tips">回看技巧</a></li>
+          <li><a href="#faq">隐私与授权说明</a></li>
+          <li><a href="#main">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 看录像 · 影像回看与整理服务</span>
+      <span>更新时间：2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">投稿入口</h3>
+    <p>请填写录像基本信息。提交后我们会在两个工作日内完成核验，并反馈转码与索引建议。</p>
+    <form id="submitForm" novalidate>
+      <div class="form-field">
+        <label for="fTitle">录像名称</label>
+        <input id="fTitle" name="title" type="text" placeholder="例如：社区羽毛球公开赛决赛录像" required>
+      </div>
+      <div class="form-field">
+        <label for="fType">录像类型</label>
+        <input id="fType" name="type" type="text" placeholder="赛事 / 监控 / 课堂 / 直播" required>
+      </div>
+      <div class="form-field">
+        <label for="fDesc">希望突出的片段说明</label>
+        <textarea id="fDesc" name="desc" placeholder="说明时间区间与看点，便于我们在索引时标注章节"></textarea>
+      </div>
+    </form>
+    <button class="modal-close" id="modalClose" type="button">提交并关闭</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"看录像",
+      "url":"https://kanluyiang.example.com/",
+      "description":"看录像平台提供赛事录像、监控录像回看、课堂录像复盘与直播回放，支持关键词检索与多端播放。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"看录像",
+      "url":"https://kanluyiang.example.com/",
+      "description":"影像回看与录像整理服务，覆盖赛事、监控、课堂与直播回放场景。",
+      "foundingDate":"2019-06-01"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"录像一般保留多长时间？","acceptedAnswer":{"@type":"Answer","text":"赛事录像与课堂录像默认保留180天，监控录像按设备配置通常保留30至90天，长期存档建议在看录像时标记并导出。"}},
+        {"@type":"Question","name":"为什么有时看录像缓冲较慢？","acceptedAnswer":{"@type":"Answer","text":"多与网络码率波动有关，系统会自适应码率，也可手动切换较低清晰度版本；长录像按时间段切分以保持起播速度。"}},
+        {"@type":"Question","name":"能不能只导出录像里的某一段？","acceptedAnswer":{"@type":"Answer","text":"可以在时间轴上设定起止点导出片段，导出文件保留时间戳与清晰度，并建议记录来源录像编号。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 导航';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 导航';
+    }
+  });
+
+  /* Toast */
+  var toastWrap = document.getElementById('toastWrap');
+  function toast(msg){
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    toastWrap.appendChild(el);
+    setTimeout(function(){ el.remove(); }, 2200);
+  }
+
+  /* 搜索与标签筛选 */
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#tagChips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var hint = document.getElementById('filterHint');
+  var activeTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag');
+      var key = (card.getAttribute('data-key') || '').toLowerCase();
+      var title = (card.querySelector('h3') ? card.querySelector('h3').textContent : '').toLowerCase();
+      var matchTag = (activeTag === 'all') || (tag === activeTag);
+      var matchText = q === '' || key.indexOf(q) > -1 || title.indexOf(q) > -1;
+      var visible = matchTag && matchText;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    var empty = document.querySelector('.empty-note');
+    if(shown === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.className = 'empty-note';
+        empty.textContent = '没有匹配的录像，换一个关键词试试，或切换到“全部”查看所有录像库条目。';
+        document.getElementById('cardGrid').appendChild(empty);
+      }
+    } else if(empty){
+      empty.remove();
+    }
+    hint.textContent = '当前显示 ' + shown + ' 条录像，' + (activeTag === 'all' ? '覆盖全部类型' : '类型：' + activeTag) + '。';
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); toast('已按关键词筛选录像'); }
+  });
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* 点赞、收藏、复制链接 */
+  document.getElementById('cardGrid').addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+
+    if(btn.classList.contains('like-btn')){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.contains('liked');
+      if(liked){
+        btn.classList.remove('liked');
+        btn.setAttribute('aria-pressed','false');
+        span.textContent = base;
+      } else {
+        btn.classList.add('liked');
+        btn.setAttribute('aria-pressed','true');
+        span.textContent = base + 1;
+        toast('已点赞这段录像');
+      }
+      return;
+    }
+
+    if(btn.classList.contains('save-btn')){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏，下次可直接看录像' : '已取消收藏');
+      return;
+    }
+
+    if(btn.classList.contains('copy-btn')){
+      var url = window.location.origin + window.location.pathname + (btn.getAttribute('data-url') || '');
+      var done = function(){ toast('链接已复制，可分享给别人一起看录像'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(url, done); });
+      } else {
+        fallbackCopy(url, done);
+      }
+    }
+  });
+
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(err){}
+    ta.remove();
+    cb();
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 投稿弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var openModal = document.getElementById('openModal');
+  var modalClose = document.getElementById('modalClose');
+  function closeModal(){
+    modalMask.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  openModal.addEventListener('click', function(){
+    modalMask.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('fTitle').focus();
+  });
+  modalClose.addEventListener('click', function(){
+    var t = document.getElementById('fTitle').value.trim();
+    closeModal();
+    toast(t ? '投稿已记录：' + t : '投稿已记录，感谢你提交录像');
+    document.getElementById('submitForm').reset();
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask){ closeModal(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('open')){ closeModal(); }
+  });
+
+  /* FAQ 单项展开时关闭其他（可选） */
+  var faqs = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqs.forEach(function(item){
+    item.addEventListener('toggle', function(){
+      if(item.open){
+        faqs.forEach(function(o){ if(o !== item && o.open){ o.open = false; } });
+      }
+    });
+  });
+
+  /* 导航高亮滚动联动 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.main-nav a[href^="#"]'));
+  var targets = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    targets.forEach(function(t){ io.observe(t); });
+  }
+})();
+</script>
+</body>
+</html>
